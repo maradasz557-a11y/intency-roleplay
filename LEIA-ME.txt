@@ -1,0 +1,25 @@
+INTENCY ROLEPLAY — SITE COM LOGIN
+
+O site tem uma tela de login/cadastro por nick do SA-MP e senha.
+O backend salva as contas em SQLite, guarda apenas hashes bcrypt das senhas
+e mantém o jogador conectado por cookie de sessão HttpOnly.
+
+IMPORTANTE: login real exige publicar o projeto em uma hospedagem que rode Node.js.
+Abrir index.html diretamente no computador não ativa cadastro/login.
+
+PUBLICAÇÃO:
+1. Envie esta pasta inteira para uma hospedagem compatível com Node.js (ex.: Render, Railway ou VPS).
+2. Use Node.js 20 ou superior.
+3. Execute: npm install
+4. Configure a variável SESSION_SECRET com uma sequência aleatória longa.
+5. Configure NODE_ENV=production.
+6. Inicie com: npm start
+7. Garanta armazenamento persistente para o arquivo players.sqlite (ou adapte para banco gerenciado).
+8. Publique com HTTPS. Não use o segredo padrão do server.js em produção.
+
+O IP exibido no site: 181.215.45.38:23550
+Discord: https://discord.gg/APej9h3as
+
+NOTA: o nick é a identificação de conta no site; este protótipo não verifica automaticamente
+se o jogador é dono daquele nick dentro do servidor SA-MP. Para validar a propriedade do nick,
+será necessário integrar com o sistema de contas do próprio servidor.

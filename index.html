@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="INTENCY ROLEPLAY — viva uma nova história no SA-MP. Entre na cidade e faça parte da comunidade.">
+<title>INTENCY ROLEPLAY | Sua nova cidade no SA-MP</title>
+<style>
+:root{--bg:#050b18;--panel:#0b1730;--blue:#087fe8;--cyan:#18c5ff;--white:#f4f8ff;--muted:#a9bbd4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#040a16eF;border-bottom:1px solid #164477;backdrop-filter:blur(12px)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:1000;letter-spacing:1.5px;font-size:1.15rem}.brand span{color:var(--cyan)}
+.links{display:flex;gap:23px;color:#c4d5ea;font-size:.92rem}.links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 21px;border-radius:10px;font-weight:900;background:linear-gradient(100deg,#0879ed,#08b8ff);box-shadow:0 0 24px #078cff50;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.alt{background:#07152b;border:1px solid #168fff;box-shadow:none}
+.hero{min-height:690px;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,#030817f2 0%,#030817c9 48%,#03081736 100%),url('assets/banner-intency.webp') center/cover no-repeat;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg))}
+.hero-content{position:relative;z-index:1;max-width:680px;padding:85px 0}.eyebrow{font-size:.78rem;color:var(--cyan);font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.91;letter-spacing:-3px;margin:18px 0;text-transform:uppercase;font-weight:1000;text-shadow:0 5px 30px #000}
+h1 span{display:block;color:var(--cyan);font-style:italic}.lead{font-size:clamp(1.05rem,2vw,1.23rem);color:#d4e4f8;max-width:590px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}.note{font-size:.82rem;color:#a9bad2;margin-top:16px}
+section{padding:86px 0}.head{text-align:center;max-width:720px;margin:0 auto 40px}.head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:9px 0}.head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(145deg,#0e1e3a,#081225);border:1px solid #183c67;border-radius:17px;padding:24px;box-shadow:0 12px 35px #0002}
+.icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#087fe52b;color:#39caff;font-size:1.45rem;margin-bottom:15px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.about{background:radial-gradient(ellipse at 50% 0,#07356a55,transparent 65%),#070f20}.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.about h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin:10px 0}.about p{color:var(--muted)}.poster{width:100%;display:block;border:1px solid #167ed4;border-radius:18px;box-shadow:0 0 45px #078cff35}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.number{font-size:2rem;font-weight:1000;color:var(--cyan);line-height:1;margin-bottom:13px}
+.rules{background:#081326}.rule-list{max-width:800px;margin:auto;display:grid;gap:11px}.rule{display:flex;gap:14px;padding:16px 19px;background:#0b1a31;border:1px solid #17365b;border-radius:12px;color:#d5e3f5}.rule b{color:var(--cyan)}
+.join{padding:76px 0;background:linear-gradient(120deg,#064d9a,#087fc9 55%,#062e62);text-align:center}.join h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:0 0 12px}.join p{color:#e1f3ff;margin:0 auto 25px;max-width:650px}.join .btn{background:#06152a;color:white;box-shadow:0 8px 28px #00152c66}
+.faq{max-width:800px;margin:auto;display:grid;gap:12px}.faq .card h3{font-size:1rem;margin:0 0 6px}.faq .card p{margin:0;color:var(--muted)}
+footer{padding:28px 0;border-top:1px solid #152a48;color:#8da3c0;font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.server-connect{background:radial-gradient(ellipse at center,#063b7055,transparent 68%),#050d1c}
+.connect-box{max-width:760px;margin:auto;padding:30px;border:1px solid #168fff;border-radius:18px;background:#08172d;box-shadow:0 0 38px #078cff25;text-align:center}
+.server-ip{font-size:clamp(1.35rem,4vw,2.35rem);font-weight:1000;letter-spacing:1px;color:#fff;background:#030a16;border:1px solid #174b7c;border-radius:12px;padding:18px 12px;margin:20px 0;overflow-wrap:anywhere}
+.connect-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.copy-status{min-height:24px;color:#68d5ff;font-size:.9rem;margin-top:10px}
+
+
+.auth-open{background:transparent;border:1px solid #168fff;color:#dff5ff;padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer}
+.auth-overlay{position:fixed;inset:0;z-index:30;background:#010611d9;display:none;align-items:center;justify-content:center;padding:18px}
+.auth-overlay.show{display:flex}
+.auth-panel{width:min(440px,100%);background:linear-gradient(145deg,#102342,#071225);border:1px solid #168fff;border-radius:18px;padding:26px;box-shadow:0 20px 70px #000b;position:relative}
+.auth-panel h2{margin:0 0 5px;font-size:1.8rem}.auth-panel>p{color:var(--muted);margin:0 0 18px}
+.auth-panel label{display:block;font-weight:700;font-size:.9rem;margin:13px 0 6px}
+.auth-panel input{width:100%;padding:13px;border-radius:9px;border:1px solid #244b78;background:#030b18;color:white;font-size:1rem;outline:none}
+.auth-panel input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #18c5ff20}
+.auth-panel .btn{width:100%;margin-top:16px;border:0;cursor:pointer;font-size:1rem}
+.auth-close{position:absolute;right:15px;top:12px;background:none;border:0;color:#d5e5fa;font-size:1.6rem;cursor:pointer}
+.auth-switch{margin-top:14px;text-align:center;color:var(--muted);font-size:.9rem}.auth-switch button{background:none;border:0;color:var(--cyan);font-weight:800;cursor:pointer}
+.auth-message{min-height:22px;margin-top:10px;color:#75d9ff;font-size:.9rem}
+.user-pill{color:#bcecff;font-size:.88rem;font-weight:800}
+
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.about-layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{min-height:620px;background-position:58% center}}
+@media(max-width:600px){nav{height:64px}.links{display:none}.hero-content{padding:72px 0}h1{letter-spacing:-1.5px}.grid{grid-template-columns:1fr}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Navegação principal">
+<a class="brand" href="#inicio">INTENCY <span>ROLEPLAY</span></a>
+<div class="links"><a href="#sobre">Sobre</a><a href="#destaques">Destaques</a><a href="#jogar">Como jogar</a><a href="#conectar">Conectar</a><a href="#regras">Regras</a></div>
+<div style="display:flex;gap:9px;align-items:center"><span class="user-pill" id="userStatus"></span><button class="auth-open" id="openAuth">Entrar / Criar conta</button><a class="btn" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">Discord</a></div>
+</nav></div></header>
+
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-panel">
+  <button class="auth-close" id="closeAuth" aria-label="Fechar">×</button>
+  <div class="eyebrow">INTENCY ROLEPLAY • ÁREA DO JOGADOR</div>
+  <h2 id="authTitle">Entrar na conta</h2>
+  <p id="authIntro">Acesse seu perfil usando seu nick do jogo.</p>
+  <form id="authForm">
+   <label for="playerNick">Nick do jogo</label>
+   <input id="playerNick" name="nick" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ex.: Maradas_01" required>
+   <label for="playerPassword">Senha</label>
+   <input id="playerPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required>
+   <button class="btn" id="authSubmit" type="submit">Entrar</button>
+   <div class="auth-message" id="authMessage" aria-live="polite"></div>
+  </form>
+  <div class="auth-switch"><span id="switchText">Ainda não tem conta?</span> <button type="button" id="switchMode">Criar cadastro</button></div>
+ </div>
+</div>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">SA-MP • Sua próxima história começa aqui</div>
+<h1>INTENCY <span>ROLEPLAY</span></h1>
+<p class="lead">Viva uma nova história no SA-MP! Crie seu personagem, faça amizades, construa sua trajetória e descubra tudo o que nossa cidade tem para oferecer.</p>
+<div class="actions"><a class="btn" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">✦ Acessar comunidade</a><a class="btn alt" href="#jogar">Como começar</a></div>
+<div class="note">RESPEITO • DIVERSÃO • ROLEPLAY DE VERDADE</div>
+</div></div></section>
+<section id="destaques"><div class="wrap"><div class="head"><div class="eyebrow">Conheça a cidade</div><h2>Uma experiência completa de RP</h2><p>Entre em uma comunidade feita para quem quer viver boas histórias e participar de uma cidade ativa.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">♟</div><h3>Roleplay de qualidade</h3><p>Interprete seu personagem, desenvolva histórias e respeite a imersão de todos.</p></div>
+<div class="card"><div class="icon">↗</div><h3>Economia e sistemas</h3><p>Explore os sistemas da cidade e construa sua própria jornada dentro do servidor.</p></div>
+<div class="card"><div class="icon">☏</div><h3>Suporte ativo</h3><p>Conte com a comunidade e procure a equipe pelos canais oficiais de atendimento.</p></div>
+<div class="card"><div class="icon">▦</div><h3>Eventos frequentes</h3><p>Participe de atividades e momentos especiais organizados para os jogadores.</p></div>
+</div></div></section>
+<section class="about" id="sobre"><div class="wrap about-layout">
+<div><div class="eyebrow">Sua nova cidade no SA-MP</div><h2>Faça parte da história da <span style="color:var(--cyan)">INTENCY</span></h2>
+<p>A INTENCY ROLEPLAY é o lugar para criar seu próprio caminho. Escolha como seu personagem vai viver, conheça outros jogadores e faça parte de uma comunidade que valoriza respeito, diversão e boas interpretações.</p>
+<p>Fique por dentro dos comunicados, atualizações, eventos e novidades entrando no nosso Discord oficial.</p>
+<a class="btn" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">Entrar para a cidade</a></div>
+<img class="poster" src="assets/banner-intency.webp" alt="Banner oficial INTENCY ROLEPLAY com identidade visual azul e preta">
+</div></section>
+<section id="jogar"><div class="wrap"><div class="head"><div class="eyebrow">Comece agora</div><h2>Como entrar na INTENCY</h2><p>Três passos para se aproximar da comunidade e começar sua jornada.</p></div>
+<div class="steps">
+<div class="card"><div class="number">01</div><h3>Entre no Discord</h3><p>Acesse nosso Discord oficial e confira os canais de informações e orientações.</p></div>
+<div class="card"><div class="number">02</div><h3>Leia as regras</h3><p>Conheça as regras da comunidade e as orientações para uma boa experiência de RP.</p></div>
+<div class="card"><div class="number">03</div><h3>Prepare-se para jogar</h3><p>Acompanhe os avisos oficiais para saber como acessar o servidor e começar a jogar.</p></div>
+</div></div></section>
+<section class="rules" id="regras"><div class="wrap"><div class="head"><div class="eyebrow">Comunidade em primeiro lugar</div><h2>Respeito é essencial</h2><p>Estas são orientações gerais. Consulte o regulamento oficial no Discord para conhecer todas as regras.</p></div>
+<div class="rule-list">
+<div class="rule"><b>01</b><span>Respeite todos os jogadores e membros da equipe.</span></div>
+<div class="rule"><b>02</b><span>Evite ofensas, preconceito, assédio e qualquer tipo de comportamento tóxico.</span></div>
+<div class="rule"><b>03</b><span>Valorize o roleplay e não estrague a experiência dos demais participantes.</span></div>
+<div class="rule"><b>04</b><span>Siga as orientações da equipe e utilize os canais corretos para pedir suporte.</span></div>
+</div></div></section>
+
+<section class="server-connect" id="conectar"><div class="wrap">
+  <div class="head"><div class="eyebrow">Conecte-se à cidade</div><h2>IP oficial do servidor</h2><p>Copie o endereço abaixo para usar na conexão do SA-MP.</p></div>
+  <div class="connect-box">
+    <div class="eyebrow">INTENCY ROLEPLAY • SA-MP</div>
+    <div class="server-ip" id="serverIp">181.215.45.38:23550</div>
+    <div class="connect-actions">
+      <button class="btn" type="button" id="copyIp">⧉ Copiar IP</button>
+      <a class="btn alt" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">Entrar no Discord</a>
+    </div>
+    <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="join"><div class="wrap"><h2>Sua nova história começa agora.</h2><p>Entre na comunidade INTENCY ROLEPLAY, conheça os jogadores e acompanhe todas as novidades da cidade.</p><a class="btn" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">ENTRAR NO DISCORD OFICIAL ↗</a></div></section>
+<section><div class="wrap"><div class="head"><div class="eyebrow">Dúvidas rápidas</div><h2>Antes de entrar</h2></div><div class="faq">
+<div class="card"><h3>Onde encontro as informações oficiais?</h3><p>No Discord oficial da INTENCY ROLEPLAY. Lá ficam os comunicados, regras e orientações da comunidade.</p></div>
+<div class="card"><h3>Como recebo suporte?</h3><p>Entre no Discord e procure os canais oficiais de suporte para falar com a equipe.</p></div>
+<div class="card"><h3>Como sei quando o servidor está disponível?</h3><p>Acompanhe os anúncios e atualizações publicados pela equipe no Discord.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 INTENCY ROLEPLAY. Todos os direitos reservados.</span><span>SA-MP ROLEPLAY • RESPEITO • DIVERSÃO</span><a href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">Discord oficial ↗</a></div></footer>
+
+<script>
+document.getElementById('copyIp').addEventListener('click', async function () {
+  const ip = document.getElementById('serverIp').textContent.trim();
+  const status = document.getElementById('copyStatus');
+  try {
+    await navigator.clipboard.writeText(ip);
+    status.textContent = 'IP copiado! Cole no SA-MP.';
+  } catch (e) {
+    status.textContent = 'Selecione e copie o IP: ' + ip;
+  }
+});
+</script>
+\n
+<script>
+(() => {
+  const overlay = document.getElementById('authOverlay');
+  const form = document.getElementById('authForm');
+  const title = document.getElementById('authTitle');
+  const intro = document.getElementById('authIntro');
+  const submit = document.getElementById('authSubmit');
+  const message = document.getElementById('authMessage');
+  const switchText = document.getElementById('switchText');
+  const switchMode = document.getElementById('switchMode');
+  const password = document.getElementById('playerPassword');
+  const nick = document.getElementById('playerNick');
+  let mode = 'login';
+
+  function showMode(next) {
+    mode = next;
+    const registering = mode === 'register';
+    title.textContent = registering ? 'Criar conta' : 'Entrar na conta';
+    intro.textContent = registering ? 'Crie seu acesso pessoal à INTENCY ROLEPLAY.' : 'Acesse seu perfil usando seu nick do jogo.';
+    submit.textContent = registering ? 'Cadastrar' : 'Entrar';
+    password.autocomplete = registering ? 'new-password' : 'current-password';
+    switchText.textContent = registering ? 'Já tem uma conta?' : 'Ainda não tem conta?';
+    switchMode.textContent = registering ? 'Fazer login' : 'Criar cadastro';
+    message.textContent = '';
+  }
+  document.getElementById('openAuth').addEventListener('click', () => { overlay.classList.add('show'); });
+  document.getElementById('closeAuth').addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+  switchMode.addEventListener('click', () => showMode(mode === 'login' ? 'register' : 'login'));
+
+  async function refreshSession() {
+    try {
+      const r = await fetch('/api/me', {credentials:'same-origin'});
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data.user) {
+        document.getElementById('userStatus').textContent = 'Olá, ' + data.user.nick;
+        document.getElementById('openAuth').textContent = 'Sair';
+        document.getElementById('openAuth').onclick = async () => {
+          await fetch('/api/logout', {method:'POST', credentials:'same-origin'});
+          location.reload();
+        };
+      }
+    } catch (_) {}
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const playerNick = nick.value.trim();
+    const playerPassword = password.value;
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(playerNick)) {
+      message.textContent = 'Use 3 a 24 caracteres: letras, números ou _.';
+      return;
+    }
+    if (playerPassword.length < 8) {
+      message.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+      return;
+    }
+    submit.disabled = true;
+    message.textContent = 'Aguarde...';
+    try {
+      const endpoint = mode === 'register' ? '/api/register' : '/api/login';
+      const response = await fetch(endpoint, {
+        method:'POST', credentials:'same-origin',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({nick:playerNick,password:playerPassword})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Não foi possível concluir.');
+      message.textContent = mode === 'register' ? 'Conta criada! Entrando...' : 'Login realizado!';
+      await refreshSession();
+      setTimeout(() => { overlay.classList.remove('show'); form.reset(); }, 700);
+    } catch (err) {
+      message.textContent = err.message.includes('Failed to fetch')
+        ? 'O sistema de contas precisa estar publicado com o servidor de autenticação.'
+        : err.message;
+    } finally { submit.disabled = false; }
+  });
+  refreshSession();
+})();
+</script>
+
+</body></html>
