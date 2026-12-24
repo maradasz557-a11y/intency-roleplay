@@ -187,7 +187,7 @@ document.getElementById('copyIp').addEventListener('click', async function () {
       if (!r.ok) return;
       const data = await r.json();
       if (data.user) {
-        document.getElementById('userStatus').textContent = 'Olá, ' + data.user.nick;
+        document.getElementById('userStatus').textContent = 'Olá, ' + data.player.nick;
         document.getElementById('openAuth').textContent = 'Sair';
         document.getElementById('openAuth').onclick = async () => {
           await fetch('/api/logout', {method:'POST', credentials:'same-origin'});
