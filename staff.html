@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTENCY ROLEPLAY | Área STAFF</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b18;color:#f4f8ff;font-family:Arial,sans-serif}
+main{width:min(1000px,92%);margin:45px auto}
+.panel{background:#0b1730;border:1px solid #087fe8;border-radius:16px;padding:25px;margin-bottom:20px}
+h1,h2{color:#18c5ff}
+input,select{width:100%;padding:13px;margin:7px 0 15px;background:#030b18;border:1px solid #244b78;border-radius:8px;color:white}
+button{padding:12px 18px;background:#087fe8;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#18aaff}
+.hidden{display:none}
+.item{background:#102342;padding:18px;border-radius:10px;margin:12px 0;border:1px solid #244b78}
+small{color:#a9bbd4}
+.message{color:#18c5ff;min-height:22px}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="loginPanel">
+<h1>INTENCY ROLEPLAY</h1>
+<h2>Área exclusiva da STAFF</h2>
+<form id="loginForm">
+<label>Usuário</label>
+<input id="username" required autocomplete="username">
+<label>Senha</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button type="submit">ENTRAR NA STAFF</button>
+</form>
+<p class="message" id="loginMessage"></p>
+</section>
+
+<section class="hidden" id="dashboard">
+<div class="panel">
+<h1>Painel STAFF</h1>
+<p id="staffInfo"></p>
+<button onclick="logout()">Sair</button>
+</div>
+
+<section class="panel hidden" id="founderPanel">
+<h2>Gerenciar equipe</h2>
+<form id="createStaffForm">
+<label>Nome de usuário</label>
+<input id="newUsername" required minlength="3" maxlength="30">
+<label>Senha</label>
+<input id="newPassword" type="password" required minlength="8">
+<label>Função</label>
+<select id="newRole">
+<option value="admin">Administrador</option>
+<option value="recruiter">Recrutador</option>
+</select>
+<button type="submit">CRIAR CONTA STAFF</button>
+</form>
+<p class="message" id="createMessage"></p>
+<div id="staffUsers"></div>
+</section>
+
+<section class="panel">
+<h2>Inscrições para STAFF</h2>
+<button onclick="loadApplications()">ATUALIZAR INSCRIÇÕES</button>
+<div id="applications"></div>
+</section>
+</section>
+</main>
+
+<script>
+let currentStaff=null;
+
+async function api(url,options={}){
+ const response=await fetch(url,{
+  credentials:'same-origin',
+  headers:{'Content-Type':'application/json'},
+  ...options
+ });
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||'Erro na solicitação.');
+ return data;
+}
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const message=document.getElementById('loginMessage');
+ message.textContent='Verificando acesso...';
+ try{
+  await api('/api/staff/login',{
+   method:'POST',
+   body:JSON.stringify({
+    username:document.getElementById('username').value.trim(),
+    password:document.getElementById('password').value
+   })
+  });
+  await checkSession();
+ }catch(error){message.textContent=error.message;}
+});
+
+async function checkSession(){
+ try{
+  const data=await api('/api/staff/me');
+  currentStaff=data.staff;
+  document.getElementById('loginPanel').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  document.getElementById('staffInfo').textContent=
+   currentStaff.username+' • '+currentStaff.role.toUpperCase();
+
+  if(currentStaff.role==='founder'){
+   document.getElementById('founderPanel').classList.remove('hidden');
+   loadStaffUsers();
+  }
+  loadApplications();
+ }catch(error){
+  currentStaff=null;
+ }
+}
+
+async function logout(){
+ try{
+  await api('/api/staff/logout',{method:'POST'});
+  location.reload();
+ }catch(error){alert(error.message);}
+}
+
+async function loadApplications(){
+ const area=document.getElementById('applications');
+ area.textContent='Carregando inscrições...';
+ try{
+  const data=await api('/api/staff/applications');
+  area.innerHTML='';
+  if(!data.applications.length){
+   area.textContent='Nenhuma inscrição recebida ainda.';
+   return;
+  }
+  data.applications.forEach(item=>{
+   const div=document.createElement('div');
+   div.className='item';
+   const fields=[
+    ['Nome',item.name],['Idade',item.age],['Discord',item.discord],
+    ['Nick',item.nick],['Disponibilidade',item.availability],
+    ['Experiência',item.experience],['Motivação',item.motivation],
+    ['Situação hipotética',item.scenario],['Sobre o candidato',item.about],
+    ['Status',item.status],['Enviado em',item.created_at]
+   ];
+   fields.forEach(([label,value])=>{
+    const p=document.createElement('p');
+    const strong=document.createElement('strong');
+    strong.textContent=label+': ';
+    p.append(strong,document.createTextNode(value??''));
+    div.appendChild(p);
+   });
+   if(['founder','admin'].includes(currentStaff.role)){
+    ['Aprovado','Reprovado','Pendente'].forEach(status=>{
+     const button=document.createElement('button');
+     button.textContent=status;
+     button.onclick=()=>changeStatus(item.id,status);
+     div.appendChild(button);
+    });
+   }
+   area.appendChild(div);
+  });
+ }catch(error){area.textContent=error.message;}
+}
+
+async function changeStatus(id,status){
+ try{
+  await api('/api/staff/applications/'+id+'/status',{
+   method:'PATCH',
+   body:JSON.stringify({status})
+  });
+  loadApplications();
+ }catch(error){alert(error.message);}
+}
+
+document.getElementById('createStaffForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const message=document.getElementById('createMessage');
+ message.textContent='Criando conta...';
+ try{
+  await api('/api/staff/users',{
+   method:'POST',
+   body:JSON.stringify({
+    username:document.getElementById('newUsername').value.trim(),
+    password:document.getElementById('newPassword').value,
+    role:document.getElementById('newRole').value
+   })
+  });
+  message.textContent='Conta criada com sucesso!';
+  e.target.reset();
+  loadStaffUsers();
+ }catch(error){message.textContent=error.message;}
+});
+
+async function loadStaffUsers(){
+ const area=document.getElementById('staffUsers');
+ try{
+  const data=await api('/api/staff/users');
+  area.innerHTML='';
+  data.users.forEach(user=>{
+   const div=document.createElement('div');
+   div.className='item';
+   const p=document.createElement('p');
+   p.textContent=user.username+' • '+user.role+' • '+(user.active?'Ativo':'Inativo');
+   div.appendChild(p);
+   if(user.role!=='founder'){
+    const button=document.createElement('button');
+    button.textContent=user.active?'Desativar':'Ativar';
+    button.onclick=()=>toggleStaff(user.id,!user.active);
+    div.appendChild(button);
+   }
+   area.appendChild(div);
+  });
+ }catch(error){area.textContent=error.message;}
+}
+
+async function toggleStaff(id,active){
+ try{
+  await api('/api/staff/users/'+id+'/active',{
+   method:'PATCH',
+   body:JSON.stringify({active})
+  });
+  loadStaffUsers();
+ }catch(error){alert(error.message);}
+}
+
+checkSession();
+</script>
+</body>
+</html>
