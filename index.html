@@ -128,7 +128,54 @@ footer{padding:28px 0;border-top:1px solid #152a48;color:#8da3c0;font-size:.88re
     <div class="copy-status" id="copyStatus" aria-live="polite"></div>
   </div>
 </div></section>
+<section id="recrutamento" style="background:#071326">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Faça parte da equipe</div>
+      <h2>Recrutamento STAFF</h2>
+      <p>Quer ajudar a construir a INTENCY ROLEPLAY? Envie sua inscrição para nossa equipe.</p>
+    </div>
 
+    <div class="card" style="max-width:700px;margin:auto">
+      <form id="staffApplicationForm">
+
+        <label>Nome completo</label>
+        <input name="name" required maxlength="70" placeholder="Seu nome">
+
+        <label>Idade</label>
+        <input name="age" type="number" required min="13" max="99" placeholder="Sua idade">
+
+        <label>Discord</label>
+        <input name="discord" required maxlength="60" placeholder="Seu usuário do Discord">
+
+        <label>Nick no servidor</label>
+        <input name="nick" required maxlength="40" placeholder="Seu nick">
+
+        <label>Disponibilidade</label>
+        <input name="hours" required maxlength="40" placeholder="Ex.: 14h às 22h">
+
+        <label>Já foi STAFF em outro servidor?</label>
+        <select name="experience" required>
+          <option value="">Selecione</option>
+          <option value="Sim">Sim</option>
+          <option value="Não">Não</option>
+        </select>
+
+        <label>Por que deseja ser STAFF?</label>
+        <textarea name="why" required maxlength="1000" rows="4"></textarea>
+
+        <label>O que faria se um jogador estivesse quebrando as regras?</label>
+        <textarea name="scenario" required maxlength="1000" rows="4"></textarea>
+
+        <label>Fale um pouco sobre você</label>
+        <textarea name="about" required maxlength="1000" rows="4"></textarea>
+
+        <button class="btn" type="submit">ENVIAR INSCRIÇÃO</button>
+        <p id="staffApplicationMessage" class="copy-status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 <section class="join"><div class="wrap"><h2>Sua nova história começa agora.</h2><p>Entre na comunidade INTENCY ROLEPLAY, conheça os jogadores e acompanhe todas as novidades da cidade.</p><a class="btn" href="https://discord.gg/APej9h3as" target="_blank" rel="noopener">ENTRAR NO DISCORD OFICIAL ↗</a></div></section>
 <section><div class="wrap"><div class="head"><div class="eyebrow">Dúvidas rápidas</div><h2>Antes de entrar</h2></div><div class="faq">
 <div class="card"><h3>Onde encontro as informações oficiais?</h3><p>No Discord oficial da INTENCY ROLEPLAY. Lá ficam os comunicados, regras e orientações da comunidade.</p></div>
@@ -231,5 +278,43 @@ document.getElementById('copyIp').addEventListener('click', async function () {
   refreshSession();
 })();
 </script>
+<script>
+document.getElementById('staffApplicationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
 
+  const form = e.target;
+  const message = document.getElementById('staffApplicationMessage');
+  const button = form.querySelector('button[type="submit"]');
+
+  const fields = Object.fromEntries(new FormData(form).entries());
+  fields.age = Number(fields.age);
+
+  button.disabled = true;
+  message.textContent = 'Enviando inscrição...';
+
+  try {
+    const response = await fetch('/api/staff/applications', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'same-origin',
+      body: JSON.stringify(fields)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Não foi possível enviar.');
+    }
+
+    message.textContent = 'Inscrição enviada com sucesso! Aguarde a análise da STAFF.';
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+ 
 </body></html>
